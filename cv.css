@@ -504,11 +504,24 @@ dialog::backdrop { background: rgba(17, 27, 46, .55); }
 }
 
 /* ---------- Contour néon vert au survol et au focus clavier ---------- */
-:root { --neon: #0B9E5B; --neon-glow: rgba(11, 158, 91, .55); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --neon: #39FF8F; --neon-glow: rgba(57, 255, 143, .42); }
+/* clair : trait net d'un vert soutenu et halo serré ; sombre : halo large */
+:root {
+  --neon: #057A45;
+  --neon-card: 0 0 0 1px var(--neon), 0 0 5px 1px rgba(0, 200, 110, .60), 0 0 12px 1px rgba(0, 200, 110, .28);
+  --neon-small: 0 0 0 1px var(--neon), 0 0 5px 1px rgba(0, 200, 110, .60), 0 0 10px 1px rgba(0, 200, 110, .26);
 }
-:root[data-theme="dark"] { --neon: #39FF8F; --neon-glow: rgba(57, 255, 143, .42); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --neon: #39FF8F;
+    --neon-card: 0 0 0 1px var(--neon), 0 0 12px 1px rgba(57, 255, 143, .42), 0 0 28px 3px rgba(57, 255, 143, .42);
+    --neon-small: 0 0 0 1px var(--neon), 0 0 10px 1px rgba(57, 255, 143, .42), 0 0 22px 2px rgba(57, 255, 143, .42);
+  }
+}
+:root[data-theme="dark"] {
+  --neon: #39FF8F;
+  --neon-card: 0 0 0 1px var(--neon), 0 0 12px 1px rgba(57, 255, 143, .42), 0 0 28px 3px rgba(57, 255, 143, .42);
+  --neon-small: 0 0 0 1px var(--neon), 0 0 10px 1px rgba(57, 255, 143, .42), 0 0 22px 2px rgba(57, 255, 143, .42);
+}
 
 .card, .pcard, .emp, .chip--link {
   transition: box-shadow .25s ease, border-color .25s ease, transform .2s ease;
@@ -517,25 +530,36 @@ dialog::backdrop { background: rgba(17, 27, 46, .55); }
   /* un bloc imbriqué survolé prend le néon à la place de son bloc parent */
   .card:not([hidden]):hover:not(:has(.pcard:hover, .emp:hover, .chip--link:hover)) {
     border-color: var(--neon);
-    box-shadow: var(--nm-out), 0 0 0 1px var(--neon), 0 0 12px 1px var(--neon-glow), 0 0 28px 3px var(--neon-glow);
+    box-shadow: var(--nm-out), var(--neon-card);
   }
   .pcard:hover, .emp:not([aria-pressed="true"]):hover, .chip--link:not([aria-pressed="true"]):hover {
     border-color: var(--neon);
-    box-shadow: var(--nm-sm), 0 0 0 1px var(--neon), 0 0 10px 1px var(--neon-glow), 0 0 22px 2px var(--neon-glow);
+    box-shadow: var(--nm-sm), var(--neon-small);
   }
   .emp[aria-pressed="true"]:hover, .chip--link[aria-pressed="true"]:hover {
-    box-shadow: var(--nm-in), 0 0 0 1px var(--neon), 0 0 10px 1px var(--neon-glow);
+    box-shadow: var(--nm-in), var(--neon-small);
   }
 }
 /* clavier : même effet, en plus de l'anneau de focus */
 .card:has(:focus-visible):not(:has(.pcard:focus-visible, .emp:focus-visible, .chip--link:focus-visible)) {
   border-color: var(--neon);
-  box-shadow: var(--nm-out), 0 0 0 1px var(--neon), 0 0 12px 1px var(--neon-glow), 0 0 28px 3px var(--neon-glow);
+  box-shadow: var(--nm-out), var(--neon-card);
 }
 .pcard:focus-visible, .emp:focus-visible, .chip--link:focus-visible {
   border-color: var(--neon);
-  box-shadow: var(--nm-sm), 0 0 0 1px var(--neon), 0 0 10px 1px var(--neon-glow), 0 0 22px 2px var(--neon-glow);
+  box-shadow: var(--nm-sm), var(--neon-small);
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .pcard, .emp, .chip--link { transition: none; }
+}
+
+/* La lueur n'est plus tronquée par la zone de contenu des sections (après l'animation d'ouverture) */
+@supports selector(::details-content) {
+  .acc[open]::details-content {
+    overflow-clip-margin: 30px;
+    transition: opacity .8s ease, block-size .9s cubic-bezier(.65,0,.35,1), content-visibility .9s allow-discrete, overflow-clip-margin 0s .9s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acc[open]::details-content { transition: none; }
 }
