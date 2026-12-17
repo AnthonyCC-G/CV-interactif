@@ -309,7 +309,7 @@ dialog::backdrop { background: rgba(11, 22, 32, .6); }
 .ext { overflow-wrap: anywhere; }
 
 .pd-link:empty { display: none; }
-.pd-link { margin: 0; }
+.pd-link { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 
 .hint.is-detail { color: var(--ink); font-weight: 700; border-left: 4px solid var(--accent); padding-left: .75rem; }
 

@@ -42,6 +42,21 @@ const PROJECTS = [
     url: "https://github.com/AnthonyCC-G/my-ankode",
   },
   {
+    title: "RawWrite",
+    summary: "Angular · export PDF",
+    text: "Petite application d'écriture : on rédige directement dans la page, puis on exporte le tout en PDF une fois terminé. Développée avec Angular, HTML et CSS de base, et hébergée sur GitHub Pages.",
+    tags: ["Angular", "HTML", "CSS", "GitHub Pages", "Export PDF"],
+    demo: "https://anthonycc-g.github.io/raw-write/",
+    url: "https://github.com/AnthonyCC-G/raw-write",
+  },
+  {
+    title: "Landing page Chaussette & Cie",
+    summary: "HTML · CSS · JavaScript",
+    text: "Page de démonstration d'une landing page pour une entreprise fictive. Réalisée en HTML, CSS et JavaScript de base.",
+    tags: ["HTML", "CSS", "JavaScript", "Landing page"],
+    url: "https://github.com/AnthonyCC-G/Landing-chaussette-cie",
+  },
+  {
     title: "Projet fullstack Angular – Java Spring",
     badge: "Projet à venir",
     summary: "Projet évalué dans le cadre de la formation CDA à l'ENI.",
@@ -299,15 +314,16 @@ PROJECTS.forEach((p) => {
     }));
     const link = document.getElementById("pd-link");
     link.replaceChildren();
-    if (p.url) {
+    [[p.demo, "Voir la démo en ligne (nouvel onglet)"], [p.url, "Voir le code sur GitHub (nouvel onglet)"]].forEach(([href, label]) => {
+      if (!href) return;
       const a = document.createElement("a");
       a.className = "ext";
-      a.href = p.url;
+      a.href = href;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.textContent = "Voir le code sur GitHub (nouvel onglet)";
+      a.textContent = label;
       link.appendChild(a);
-    }
+    });
     if (typeof dialog.showModal === "function") dialog.showModal();
   });
   projectsBox.appendChild(b);
