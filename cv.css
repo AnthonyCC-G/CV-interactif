@@ -396,7 +396,19 @@ dialog::backdrop { background: rgba(11, 22, 32, .6); }
   }
   .profil__toggle[aria-expanded="false"]::after { transform: rotate(45deg); margin-top: -2px; }
   .profil__toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .card--profil.is-collapsed > #profil-body { display: none; }
+  /* Dépli / repli en douceur, même durée et même courbe que l'ouverture des sections */
+  #profil-body {
+    display: grid; grid-template-rows: 1fr; opacity: 1; visibility: visible;
+    transition: grid-template-rows .9s cubic-bezier(.65,0,.35,1), opacity .6s ease, visibility 0s;
+  }
+  .profil__inner { min-height: 0; overflow: hidden; }
+  .card--profil.is-collapsed > #profil-body {
+    grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+    transition: grid-template-rows .9s cubic-bezier(.65,0,.35,1), opacity .4s ease, visibility 0s .9s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #profil-body, .card--profil.is-collapsed > #profil-body { transition: none; }
 }
 @media (prefers-reduced-motion: reduce) { .profil__toggle::after { transition: none; } }
 
