@@ -388,15 +388,10 @@ themeBtn.addEventListener("click", () => {
     ctl.setAttribute("aria-label", map[s][1]);
   }
   function load() { if (!v.getAttribute("src")) v.src = SRC; }
-  const side = document.querySelector(".side");
-  const grow = (on) => side && side.classList.toggle("is-playing", on);
-
-  const closeInfo = () => { if (infoSection) infoSection.open = false; };
-  v.addEventListener("play", () => { closeInfo(); state("pause"); grow(true); });
-  v.addEventListener("pause", () => { if (!v.ended) state("play"); grow(false); });
-  v.addEventListener("ended", () => { state("replay"); grow(false); });
+  v.addEventListener("play", () => state("pause"));
+  v.addEventListener("pause", () => { if (!v.ended) state("play"); });
+  v.addEventListener("ended", () => state("replay"));
   function toggle() {
-    closeInfo();
     load();
     if (v.ended) v.currentTime = 0;
     v.paused ? v.play().catch(() => {}) : v.pause();
