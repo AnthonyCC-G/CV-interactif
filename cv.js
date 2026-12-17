@@ -357,6 +357,7 @@ function setProfil(open) {
   profilBtn.setAttribute("aria-expanded", String(open));
 }
 if (infoSection && profil && profilBtn) {
+  if (wide.matches && infoSection.open) setProfil(false);
   infoSection.addEventListener("toggle", () => { if (wide.matches) setProfil(!infoSection.open); });
   profilBtn.addEventListener("click", () => {
     const willOpen = profil.classList.contains("is-collapsed");

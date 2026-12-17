@@ -563,3 +563,4 @@ dialog::backdrop { background: rgba(17, 27, 46, .55); }
 @media (prefers-reduced-motion: reduce) {
   .acc[open]::details-content { transition: none; }
 }
+
