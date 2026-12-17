@@ -141,24 +141,33 @@
         <summary><h2><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Compétences complémentaires</h2></summary>
         <div class="acc__body">
           <p class="hint" id="skills-hint" aria-live="polite">Sélectionne une technologie marquée d'un point pour voir son contexte.</p>
-          <div class="groups">
-            <div class="group">
-              <h3>Stack technique</h3>
-              <div class="chips" id="skills" role="group" aria-label="Stack technique" aria-describedby="skills-hint"></div>
-              <h3 class="tools-title">Écosystème Microsoft</h3>
-              <div class="chips" id="skills-ms" role="group" aria-label="Écosystème Microsoft" aria-describedby="skills-hint"></div>
-            </div>
+          <dl class="famtable">
+            <dt>Langages</dt>
+            <dd class="chips" id="skills-lang" role="group" aria-label="Langages" aria-describedby="skills-hint"></dd>
+            <dt>Frameworks</dt>
+            <dd class="chips" id="skills-fw" role="group" aria-label="Frameworks" aria-describedby="skills-hint"></dd>
+            <dt>Bases de données</dt>
+            <dd class="chips" id="skills-db" role="group" aria-label="Bases de données" aria-describedby="skills-hint"></dd>
+            <dt>Outils et DevOps</dt>
+            <dd class="chips" id="skills-devops" role="group" aria-label="Outils et DevOps" aria-describedby="skills-hint"></dd>
+            <dt>Conception</dt>
+            <dd class="chips" id="skills-design" role="group" aria-label="Conception" aria-describedby="skills-hint"></dd>
+            <dt>Outils au quotidien</dt>
+            <dd class="chips" id="skills-tools" role="group" aria-label="Outils au quotidien" aria-describedby="skills-hint"></dd>
+            <dt>IA en local</dt>
+            <dd class="chips" id="skills-ia" role="group" aria-label="IA en local" aria-describedby="skills-hint"></dd>
+          </dl>
+          <div class="groups groups--duo">
             <div class="group">
               <h3>Architecture et méthodes</h3>
               <ul class="chips chips--static" id="skills-arch"></ul>
-              <h3 class="tools-title">Outils au quotidien</h3>
-              <ul class="tools" id="skills-tools"></ul>
             </div>
             <div class="group">
               <h3>Compétences transversales</h3>
               <ul class="chips chips--static" id="skills-soft"></ul>
             </div>
           </div>
+          <p class="k" id="skills-note">Contour en pointillé : technologie au programme de l'ENI, en cours d'apprentissage. Le programme complet est détaillé dans « Concepteur développeur d'applications » ; Spring, JUnit et Maven sont à venir.</p>
         </div>
       </details>
 
