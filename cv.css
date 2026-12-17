@@ -317,6 +317,21 @@ dialog::backdrop { background: rgba(11, 22, 32, .6); }
 .tools li { display: inline-flex; align-items: center; justify-content: center; }
 .tools__ico { width: 36px; height: 36px; padding: 4px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(11,22,32,.2); }
 .tools__txt { background: var(--blue-tint); color: var(--blue-tint-ink); border-radius: 8px; padding: .25rem .625rem; font-size: .9375rem; }
+#sec-skills { scrollbar-gutter: stable; }
+#sec-skills .famtable { margin: 0 0 .75rem; display: grid; grid-template-columns: max-content 1fr; gap: .375rem .75rem; align-items: center; }
+#sec-skills .famtable dt { font-weight: 700; color: var(--title); font-size: .9375rem; }
+#sec-skills .famtable dd { margin: 0; }
+#sec-skills .chips { gap: .375rem; margin: 0; }
+#sec-skills .chip { min-height: 32px; padding: .125rem .625rem; font-size: .9375rem; }
+#sec-skills .chip--link:not([aria-pressed="true"])::after { width: 6px; height: 6px; margin-left: .375rem; }
+#sec-skills .chip--learning:not([aria-pressed="true"]) { border-style: dashed; border-color: var(--accent); }
+#sec-skills .tech-ico { width: 16px; height: 16px; padding: 1px; }
+#sec-skills .groups--duo { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: .5rem; }
+#sec-skills .chips--static { flex-direction: row; flex-wrap: wrap; }
+#sec-skills .chips--static li { font-size: .875rem; padding: .0625rem .5rem; }
+@media (pointer: coarse) { #sec-skills .chip { min-height: 40px; } }
+@media (max-width: 560px) { #sec-skills .famtable { grid-template-columns: 1fr; } }
+#skills-note { margin: .5rem 0 0; }
 .xp { position: relative; }
 .xp__logo { float: right; width: 52px; height: 52px; object-fit: contain; background: #fff; border-radius: 10px; padding: 3px; margin: 0 0 .25rem .75rem; box-shadow: 0 0 0 1px rgba(11,22,32,.15); }
 .li-logo { width: 40px; height: 28px; object-fit: contain; background: #fff; border-radius: 6px; padding: 2px; vertical-align: middle; margin-right: .5rem; box-shadow: 0 0 0 1px rgba(11,22,32,.15); }

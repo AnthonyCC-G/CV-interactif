@@ -1,24 +1,58 @@
 "use strict";
 
-const SKILLS = [
-  { name: "PHP", detail: "Utilisé dans le projet MY-ANKODE (PHP 8.3)." },
-  { name: "Symfony 6/7", detail: "Framework du projet MY-ANKODE (Symfony 7), avec l'ORM Doctrine pour l'accès aux données." },
-  { name: "PHPUnit", detail: "Sur MY-ANKODE, 135 tests et 346 assertions exécutés dans Docker, dont 52 tests de sécurité (en-têtes, voters, mots de passe, assainissement, authentification, validation). Un seul test ignoré pour l'instant (protection CSP), en cours. Approche qualitative d'abord, objectif MVP." },
-  { name: "Docker", detail: "Déploiement du projet MY-ANKODE." },
-  { name: "Git / GitHub" },
-  { name: "PostgreSQL", detail: "Base relationnelle du projet MY-ANKODE, en architecture hybride avec MongoDB." },
-  { name: "MongoDB", detail: "Base documentaire du projet MY-ANKODE, en architecture hybride avec PostgreSQL ; accès aux données via un ODM." },
-  { name: "HTML", detail: "Ce CV." },
-  { name: "CSS", detail: "Ce CV." },
-  { name: "JavaScript", detail: "Ce CV." },
-];
-const MS = [
-  { name: "Outlook", detail: "Outil de travail quotidien en entreprise." },
-  { name: "OneNote", detail: "Utilisé très intensivement ; j'ai travaillé à l'automatisation de l'outil, ce qui est devenu un point fort." },
-  { name: "Excel", detail: "Utilisé avec des outils de BI (analyse et restitution de données)." },
-  { name: "Power BI", detail: "Utilisé en entreprise ; formation Power BI Expert suivie chez DataScientest." },
-];
+const FAMILIES = {
+  "skills-lang": [
+    { name: "Java", learning: true, detail: "En formation à l'ENI (spécialité Java) : bases et programmation orientée objet pour l'instant (petits exercices), puis Java avancé. Un projet Java est à venir." },
+    { name: "JavaScript", detail: "Ce CV et la landing page Chaussette & Cie. J'y ai appris la programmation orientée objet (premier cours à l'ENI), reprise ensuite avec TypeScript puis Node.js." },
+    { name: "TypeScript", detail: "Programmation orientée objet reprise avec TypeScript en formation à l'ENI." },
+    { name: "PHP", detail: "PHP 8.3 en programmation orientée objet, vue en formation DWWM puis utilisée dans MY-ANKODE." },
+    { name: "HTML", detail: "Ce CV et la landing page Chaussette & Cie." },
+    { name: "CSS", detail: "Ce CV et la landing page Chaussette & Cie." },
+  ],
+  "skills-fw": [
+    { name: "Angular", learning: true, detail: "Au programme de la formation ENI ; déjà mis en pratique dans RawWrite (écriture dans la page, export PDF)." },
+    { name: "Symfony 6/7", detail: "Framework du projet MY-ANKODE (Symfony 7), avec l'ORM Doctrine pour l'accès aux données." },
+    { name: "Node.js", learning: true, detail: "Au programme de la formation ENI (Express.js) ; programmation orientée objet reprise avec Node.js." },
+    { name: "Bootstrap" },
+  ],
+  "skills-db": [
+    { name: "PostgreSQL", detail: "Base relationnelle du projet MY-ANKODE, en architecture hybride avec MongoDB." },
+    { name: "MongoDB", detail: "Base documentaire du projet MY-ANKODE, en architecture hybride avec PostgreSQL ; accès aux données via un ODM. Réutilisée en formation à l'ENI." },
+    { name: "MySQL", detail: "Utilisé avec phpMyAdmin." },
+    { name: "SQL Server", learning: true, detail: "Au programme de la formation ENI (Transact SQL)." },
+  ],
+  "skills-devops": [
+    { name: "Docker", detail: "Déploiement du projet MY-ANKODE." },
+    { name: "Git / GitHub" },
+    { name: "Bash" },
+    { name: "PHPUnit", detail: "Sur MY-ANKODE, 135 tests et 346 assertions exécutés dans Docker, dont 52 tests de sécurité (en-têtes, voters, mots de passe, assainissement, authentification, validation). Un seul test ignoré pour l'instant (protection CSP), en cours. Approche qualitative d'abord, objectif MVP." },
+    { name: "Postman", detail: "Utilisé pour tester des API REST dans MY-ANKODE et en formation DWWM." },
+    { name: "Trello", detail: "Manipulé uniquement pour planifier MY-ANKODE. Je ne l'ai pas réutilisé depuis, mais c'est un outil que j'aime beaucoup." },
+  ],
+  "skills-design": [
+    { name: "Figma", detail: "Zoning, wireframes et maquettes ; je le préfère à Balsamiq." },
+    { name: "UMLet" },
+    { name: "UML" },
+    { name: "Lucidchart" },
+    { name: "Looping" },
+    { name: "Bloc-note et crayon", detail: "Parce que j'aime encore écrire à la main." },
+  ],
+  "skills-tools": [
+    { name: "Visual Studio Code", detail: "Mon éditeur principal." },
+    { name: "WebStorm", learning: true, detail: "Suite JetBrains, utilisée en formation à l'ENI." },
+    { name: "Suite Office", detail: "OneNote très utilisé (j'ai travaillé à l'automatisation de l'outil) ; Excel tous les jours, surtout pour suivre ma recherche de stage." },
+    { name: "Claude", detail: "Utilisé au quotidien." },
+    { name: "Reddit", detail: "Ma source de documentation : j'y trouve plus d'aide pour me débloquer que sur Stack Overflow." },
+    { name: "ProtonMail", detail: "Adresse dédiée à ma recherche de stage." },
+  ],
+  "skills-ia": [
+    { name: "LM Studio", detail: "IA en local, pour comprendre jusqu'où va ma curiosité." },
+    { name: "ComfyUI", detail: "IA en local, pour comprendre jusqu'où va ma curiosité." },
+  ],
+};
 const ARCH = [
+  "Programmation orientée objet (PHP, JavaScript, TypeScript)",
+  "API REST (MY-ANKODE, DWWM)",
   "Architecture d'applications web",
   "Conception et modélisation de bases de données",
   "Méthodologies agiles (Kanban)",
@@ -74,7 +108,7 @@ const ICON_SLUG = {
   "Java Spring Boot": "spring", "Java Spring Security": "spring", "Angular": "angular",
   "Express.js": "express", "Hibernate": "hibernate", "SQL Server": "microsoftsqlserver",
   "Transact SQL": "microsoftsqlserver", "Eclipse": "eclipse", "Visual Studio Code": "vscode",
-  "Suite JetBrains": "jetbrains",
+  "Suite JetBrains": "jetbrains", "WebStorm": "jetbrains",
   "Outlook": "outlook", "OneNote": "onenote", "Excel": "excel", "Power BI": "powerbi",
   "Bash": "bash", "Claude": "claude", "Figma": "figma", "Firefox": "firefox",
   "MySQL": "mysql", "Trello": "trello", "Bootstrap": "bootstrap", "Google Chrome": "chrome",
@@ -118,7 +152,6 @@ ENI_SKILLS.forEach(([label, items]) => {
   eniBox.append(dt, dd);
 });
 
-const skillsBox = document.getElementById("skills");
 const skillHint = document.getElementById("skills-hint");
 const HINT_DEFAULT = skillHint.textContent;
 function showSkill(text) {
@@ -126,11 +159,19 @@ function showSkill(text) {
   skillHint.classList.toggle("is-detail", Boolean(text));
 }
 
+function learningTag() {
+  const t = document.createElement("span");
+  t.className = "sr-only";
+  t.textContent = " (en formation)";
+  return t;
+}
+
 function addSkillChip(s, box) {
   if (!s.detail) {
     const span = document.createElement("span");
-    span.className = "chip chip--plain";
+    span.className = "chip chip--plain" + (s.learning ? " chip--learning" : "");
     span.textContent = s.name;
+    if (s.learning) span.append(learningTag());
     const ic = techIcon(s.name);
     if (ic) span.prepend(ic);
     box.appendChild(span);
@@ -138,8 +179,9 @@ function addSkillChip(s, box) {
   }
   const b = document.createElement("button");
   b.type = "button";
-  b.className = "chip chip--link";
+  b.className = "chip chip--link" + (s.learning ? " chip--learning" : "");
   b.textContent = s.name;
+  if (s.learning) b.append(learningTag());
   const ic2 = techIcon(s.name);
   if (ic2) b.prepend(ic2);
   b.setAttribute("aria-pressed", "false");
@@ -155,8 +197,7 @@ function addSkillChip(s, box) {
   });
   box.appendChild(b);
 }
-SKILLS.forEach((s) => addSkillChip(s, skillsBox));
-MS.forEach((s) => addSkillChip(s, document.getElementById("skills-ms")));
+Object.entries(FAMILIES).forEach(([id, list]) => list.forEach((s) => addSkillChip(s, document.getElementById(id))));
 
 function fillList(id, items) {
   document.getElementById(id).append(...items.map((t) => {
@@ -167,22 +208,6 @@ function fillList(id, items) {
 }
 fillList("skills-arch", ARCH);
 fillList("skills-soft", SOFT);
-const TOOLS = ["Visual Studio Code", "Bash", "Claude", "Figma", "Trello", "Bootstrap", "MySQL", "Google Chrome", "Firefox"];
-document.getElementById("skills-tools").append(...TOOLS.map((t) => {
-  const li = document.createElement("li");
-  li.title = t;
-  const ic = techIcon(t);
-  if (ic) {
-    ic.alt = t;
-    ic.className = "tools__ico";
-    ic.addEventListener("error", () => { li.textContent = t; li.classList.add("tools__txt"); });
-    li.append(ic);
-  } else {
-    li.textContent = t;
-    li.classList.add("tools__txt");
-  }
-  return li;
-}));
 
 const EMPLOYERS = [
   { name: "M.N.T.", city: "Villeneuve d'Ascq", logo: "assets/icons/Logo_MNT.png", mark: "MNT", tone: "gold", dates: "11/2016 – 02/2017",
