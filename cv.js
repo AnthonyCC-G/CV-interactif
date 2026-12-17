@@ -357,6 +357,7 @@ function setProfil(open) {
   profilBtn.setAttribute("aria-expanded", String(open));
 }
 if (infoSection && profil && profilBtn) {
+  if (wide.matches && infoSection.open) setProfil(false);
   infoSection.addEventListener("toggle", () => { if (wide.matches) setProfil(!infoSection.open); });
   profilBtn.addEventListener("click", () => {
     const willOpen = profil.classList.contains("is-collapsed");
@@ -432,6 +433,4 @@ themeBtn.addEventListener("click", () => {
   link.href = "mailto:" + addr;
   link.textContent = addr;
   item.hidden = false;
-  const bandMail = document.getElementById("band-mail");
-  if (bandMail) { bandMail.href = "mailto:" + addr; bandMail.hidden = false; }
 })();
