@@ -42,6 +42,22 @@ const PROJECTS = [
     url: "https://github.com/AnthonyCC-G/my-ankode",
   },
   {
+    title: "RawWrite",
+    summary: "Angular · export PDF",
+    text: "Petite application d'écriture : on rédige directement dans la page, puis on exporte le tout en PDF une fois terminé. Développée avec Angular, HTML et CSS de base, et hébergée sur GitHub Pages.",
+    tags: ["Angular", "HTML", "CSS", "GitHub Pages", "Export PDF"],
+    demo: "https://anthonycc-g.github.io/raw-write/",
+    url: "https://github.com/AnthonyCC-G/raw-write",
+  },
+  {
+    title: "Landing page Chaussette & Cie",
+    summary: "HTML · CSS · JavaScript",
+    text: "Page de démonstration d'une landing page pour une entreprise fictive. Réalisée en HTML, CSS et JavaScript de base.",
+    tags: ["HTML", "CSS", "JavaScript", "Landing page"],
+    url: "https://github.com/AnthonyCC-G/Landing-chaussette-cie",
+    demo: "https://anthonycc-g.github.io/Landing-chaussette-cie/",
+  },
+  {
     title: "Projet fullstack Angular – Java Spring",
     badge: "Projet à venir",
     summary: "Projet évalué dans le cadre de la formation CDA à l'ENI.",
@@ -299,15 +315,16 @@ PROJECTS.forEach((p) => {
     }));
     const link = document.getElementById("pd-link");
     link.replaceChildren();
-    if (p.url) {
+    [[p.demo, "Voir la démo en ligne (nouvel onglet)"], [p.url, "Voir le code sur GitHub (nouvel onglet)"]].forEach(([href, label]) => {
+      if (!href) return;
       const a = document.createElement("a");
       a.className = "ext";
-      a.href = p.url;
+      a.href = href;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.textContent = "Voir le code sur GitHub (nouvel onglet)";
+      a.textContent = label;
       link.appendChild(a);
-    }
+    });
     if (typeof dialog.showModal === "function") dialog.showModal();
   });
   projectsBox.appendChild(b);
@@ -330,6 +347,23 @@ sections.forEach((d) => {
   const sum = d.querySelector(":scope > summary");
   if (sum) sum.addEventListener("click", (e) => { if (d.open) e.preventDefault(); });
 });
+
+// Profil / Contact et infos : sur écran large, un seul des deux volets est déplié
+const profil = document.querySelector(".card--profil");
+const profilBtn = document.getElementById("profil-toggle");
+const wide = window.matchMedia("(min-width: 900px) and (min-height: 600px)");
+function setProfil(open) {
+  profil.classList.toggle("is-collapsed", !open);
+  profilBtn.setAttribute("aria-expanded", String(open));
+}
+if (infoSection && profil && profilBtn) {
+  infoSection.addEventListener("toggle", () => { if (wide.matches) setProfil(!infoSection.open); });
+  profilBtn.addEventListener("click", () => {
+    const willOpen = profil.classList.contains("is-collapsed");
+    setProfil(willOpen);
+    infoSection.open = !willOpen;
+  });
+}
 
 const root = document.documentElement;
 const themeBtn = document.getElementById("btn-theme");
@@ -372,15 +406,10 @@ themeBtn.addEventListener("click", () => {
     ctl.setAttribute("aria-label", map[s][1]);
   }
   function load() { if (!v.getAttribute("src")) v.src = SRC; }
-  const side = document.querySelector(".side");
-  const grow = (on) => side && side.classList.toggle("is-playing", on);
-
-  const closeInfo = () => { if (infoSection) infoSection.open = false; };
-  v.addEventListener("play", () => { closeInfo(); state("pause"); grow(true); });
-  v.addEventListener("pause", () => { if (!v.ended) state("play"); grow(false); });
-  v.addEventListener("ended", () => { state("replay"); grow(false); });
+  v.addEventListener("play", () => state("pause"));
+  v.addEventListener("pause", () => { if (!v.ended) state("play"); });
+  v.addEventListener("ended", () => state("replay"));
   function toggle() {
-    closeInfo();
     load();
     if (v.ended) v.currentTime = 0;
     v.paused ? v.play().catch(() => {}) : v.pause();

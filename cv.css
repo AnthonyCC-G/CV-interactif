@@ -148,11 +148,6 @@ p { margin: 0 0 .75rem; }
   border-radius: var(--radius); padding: 1rem 1.25rem;
   transition: box-shadow .3s ease, border-color .3s ease;
 }
-.card:hover,
-.card:focus-within {
-  border-color: #2152B8;
-  box-shadow: 0 0 0 2px #2152B840, 0 0 10px 0 #00C87530;
-}
 .card > h2 { margin-bottom: .5rem; }
 
 .acc summary {
@@ -309,7 +304,7 @@ dialog::backdrop { background: rgba(11, 22, 32, .6); }
 .ext { overflow-wrap: anywhere; }
 
 .pd-link:empty { display: none; }
-.pd-link { margin: 0; }
+.pd-link { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 
 .hint.is-detail { color: var(--ink); font-weight: 700; border-left: 4px solid var(--accent); padding-left: .75rem; }
 
@@ -346,7 +341,7 @@ dialog::backdrop { background: rgba(11, 22, 32, .6); }
   }
   .side { display: flex; flex-direction: column; gap: .75rem; font-size: .9375rem; min-height: 0; overflow: auto; }
 
-  .side { padding: 10px 18px 20px 10px; margin: -10px -18px -20px -10px; }
+  .side { padding: 16px 20px 16px 30px; margin: -16px -20px -16px -30px; }
   .side > * { flex: none; }
 
   .side > .card--profil { flex: 0 1 auto; min-height: 5.5rem; overflow: auto; }
@@ -380,9 +375,37 @@ dialog::backdrop { background: rgba(11, 22, 32, .6); }
   .side__bottom { display: flex; flex-direction: column; gap: .75rem; margin-top: auto; flex: none; }
 }
 
+/* Profil et Contact et infos : un seul des deux est déplié à la fois (écran large).
+   Replié, Profil garde la vidéo, son titre et son chevron. */
+.profil__head { display: flex; align-items: center; }
+.profil__toggle { display: none; }
 @media (min-width: 900px) and (min-height: 600px) {
-  .side:has(#sec-info[open]) .callout { display: none; }
+  .profil__toggle {
+    display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px; padding: 0;
+    background: none; border: 0; border-radius: 50%; cursor: pointer;
+  }
+  .profil__toggle::after {
+    content: ""; width: 10px; height: 10px; margin-top: -4px;
+    border-right: 3px solid var(--blue); border-bottom: 3px solid var(--blue);
+    transform: rotate(-135deg); transition: transform .15s;
+  }
+  .profil__toggle[aria-expanded="false"]::after { transform: rotate(45deg); margin-top: -2px; }
+  .profil__toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  /* Dépli / repli en douceur, même durée et même courbe que l'ouverture des sections */
+  #profil-body {
+    display: grid; grid-template-rows: 1fr; opacity: 1; visibility: visible;
+    transition: grid-template-rows .9s cubic-bezier(.65,0,.35,1), opacity .6s ease, visibility 0s;
+  }
+  .profil__inner { min-height: 0; overflow: hidden; }
+  .card--profil.is-collapsed > #profil-body {
+    grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+    transition: grid-template-rows .9s cubic-bezier(.65,0,.35,1), opacity .4s ease, visibility 0s .9s;
+  }
 }
+@media (prefers-reduced-motion: reduce) {
+  #profil-body, .card--profil.is-collapsed > #profil-body { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) { .profil__toggle::after { transition: none; } }
 
 .hero { position: relative; margin: -1rem -1.25rem .75rem; width: auto; height: 180px; overflow: hidden;
   border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; border-bottom: 3px solid var(--accent); background: #0B1620; }
@@ -391,11 +414,19 @@ dialog::backdrop { background: rgba(11, 22, 32, .6); }
   border: 2px solid #FFFFFF; background: #0B1620; color: #fff; cursor: pointer; display: grid; place-items: center; }
 .hero__ctl svg { width: 100%; height: 100%; }
 .hero__ctl:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Écran large : la vidéo a une taille de départ mais se réduit toute seule quand
+   Contact et infos est déplié, pour que le titre Profil et son chevron restent visibles. */
 @media (min-width: 900px) and (min-height: 600px) {
-  .hero { margin: -.75rem -1rem .5rem; height: 132px; }
+  .side > .card--profil { display: flex; flex-direction: column; min-height: 7.25rem; }
+  .card--profil > * { flex: none; }
+  .card--profil > .hero { flex: 0 1 340px; height: auto; min-height: 40px; margin: -.75rem -1rem .5rem; }
+  .card--profil > .hero video { position: absolute; inset: 0; }
 }
 @media (min-width: 900px) and (min-height: 600px) and (max-height: 959px) {
-  .hero { height: 88px; }
+  .card--profil > .hero { flex-basis: 260px; }
+}
+@media (min-width: 900px) and (min-height: 600px) and (max-height: 799px) {
+  .card--profil > .hero { flex-basis: 150px; }
 }
 
 /* ancien #contact h2 — section désormais fusionnée dans acc--info */
@@ -405,14 +436,6 @@ dialog::backdrop { background: rgba(11, 22, 32, .6); }
   .side .acc--info:not([open]) { padding-block: .125rem; }
 }
 
-@media (min-width: 900px) and (min-height: 600px) {
-  .hero { transition: height .7s ease; }
-  .side.is-playing:not(:has(#sec-info[open])) .callout { display: none; }
-  .side.is-playing:not(:has(#sec-info[open])) .hero { height: 340px; }
-}
-@media (min-width: 900px) and (min-height: 600px) and (max-height: 959px) {
-  .side.is-playing:not(:has(#sec-info[open])) .hero { height: 260px; }
-}
 
 .skip, .pill--now { color: var(--on-accent); }
 
@@ -478,4 +501,65 @@ dialog::backdrop { background: rgba(17, 27, 46, .55); }
 @media (prefers-reduced-motion: reduce) {
   .acc summary::after, .hero { transition: none; }
   .dots i { animation: none; }
+}
+
+/* ---------- Contour néon vert au survol et au focus clavier ---------- */
+/* clair : trait net d'un vert soutenu et halo serré ; sombre : halo large */
+:root {
+  --neon: #057A45;
+  --neon-card: 0 0 0 1px var(--neon), 0 0 5px 1px rgba(0, 200, 110, .60), 0 0 12px 1px rgba(0, 200, 110, .28);
+  --neon-small: 0 0 0 1px var(--neon), 0 0 5px 1px rgba(0, 200, 110, .60), 0 0 10px 1px rgba(0, 200, 110, .26);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --neon: #39FF8F;
+    --neon-card: 0 0 0 1px var(--neon), 0 0 12px 1px rgba(57, 255, 143, .42), 0 0 28px 3px rgba(57, 255, 143, .42);
+    --neon-small: 0 0 0 1px var(--neon), 0 0 10px 1px rgba(57, 255, 143, .42), 0 0 18px 1px rgba(57, 255, 143, .32);
+  }
+}
+:root[data-theme="dark"] {
+  --neon: #39FF8F;
+  --neon-card: 0 0 0 1px var(--neon), 0 0 12px 1px rgba(57, 255, 143, .42), 0 0 28px 3px rgba(57, 255, 143, .42);
+  --neon-small: 0 0 0 1px var(--neon), 0 0 10px 1px rgba(57, 255, 143, .42), 0 0 18px 1px rgba(57, 255, 143, .32);
+}
+
+.card, .pcard, .emp, .chip--link {
+  transition: box-shadow .25s ease, border-color .25s ease, transform .2s ease;
+}
+@media (hover: hover) {
+  /* un bloc imbriqué survolé prend le néon à la place de son bloc parent */
+  .card:not([hidden]):hover:not(:has(.pcard:hover, .emp:hover, .chip--link:hover)) {
+    border-color: var(--neon);
+    box-shadow: var(--nm-out), var(--neon-card);
+  }
+  .pcard:hover, .emp:not([aria-pressed="true"]):hover, .chip--link:not([aria-pressed="true"]):hover {
+    border-color: var(--neon);
+    box-shadow: var(--nm-sm), var(--neon-small);
+  }
+  .emp[aria-pressed="true"]:hover, .chip--link[aria-pressed="true"]:hover {
+    box-shadow: var(--nm-in), var(--neon-small);
+  }
+}
+/* clavier : même effet, en plus de l'anneau de focus */
+.card:has(:focus-visible):not(:has(.pcard:focus-visible, .emp:focus-visible, .chip--link:focus-visible)) {
+  border-color: var(--neon);
+  box-shadow: var(--nm-out), var(--neon-card);
+}
+.pcard:focus-visible, .emp:focus-visible, .chip--link:focus-visible {
+  border-color: var(--neon);
+  box-shadow: var(--nm-sm), var(--neon-small);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .pcard, .emp, .chip--link { transition: none; }
+}
+
+/* La lueur n'est plus tronquée par la zone de contenu des sections (après l'animation d'ouverture) */
+@supports selector(::details-content) {
+  .acc[open]::details-content {
+    overflow-clip-margin: 30px;
+    transition: opacity .8s ease, block-size .9s cubic-bezier(.65,0,.35,1), content-visibility .9s allow-discrete, overflow-clip-margin 0s .9s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acc[open]::details-content { transition: none; }
 }
