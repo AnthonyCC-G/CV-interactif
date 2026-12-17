@@ -55,6 +55,7 @@ const PROJECTS = [
     text: "Page de démonstration d'une landing page pour une entreprise fictive. Réalisée en HTML, CSS et JavaScript de base.",
     tags: ["HTML", "CSS", "JavaScript", "Landing page"],
     url: "https://github.com/AnthonyCC-G/Landing-chaussette-cie",
+    demo: "https://anthonycc-g.github.io/Landing-chaussette-cie/",
   },
   {
     title: "Projet fullstack Angular – Java Spring",
@@ -346,6 +347,23 @@ sections.forEach((d) => {
   const sum = d.querySelector(":scope > summary");
   if (sum) sum.addEventListener("click", (e) => { if (d.open) e.preventDefault(); });
 });
+
+// Profil / Contact et infos : sur écran large, un seul des deux volets est déplié
+const profil = document.querySelector(".card--profil");
+const profilBtn = document.getElementById("profil-toggle");
+const wide = window.matchMedia("(min-width: 900px) and (min-height: 600px)");
+function setProfil(open) {
+  profil.classList.toggle("is-collapsed", !open);
+  profilBtn.setAttribute("aria-expanded", String(open));
+}
+if (infoSection && profil && profilBtn) {
+  infoSection.addEventListener("toggle", () => { if (wide.matches) setProfil(!infoSection.open); });
+  profilBtn.addEventListener("click", () => {
+    const willOpen = profil.classList.contains("is-collapsed");
+    setProfil(willOpen);
+    infoSection.open = !willOpen;
+  });
+}
 
 const root = document.documentElement;
 const themeBtn = document.getElementById("btn-theme");
