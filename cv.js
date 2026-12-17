@@ -432,4 +432,6 @@ themeBtn.addEventListener("click", () => {
   link.href = "mailto:" + addr;
   link.textContent = addr;
   item.hidden = false;
+  const bandMail = document.getElementById("band-mail");
+  if (bandMail) { bandMail.href = "mailto:" + addr; bandMail.hidden = false; }
 })();

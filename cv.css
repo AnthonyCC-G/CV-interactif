@@ -120,6 +120,15 @@ p { margin: 0 0 .75rem; }
 .band__sep { width: 1px; height: 1.5rem; background: color-mix(in srgb, var(--band-ink) 30%, transparent); margin: 0 .25rem; }
 .btn--compact { min-height: 36px; min-width: unset; padding: .3rem .65rem; font-size: .85rem; }
 .btn--dl { padding: .3rem .5rem; }
+.btn--icon { padding: .3rem .55rem; }
+.band .btn--icon .ico { margin: 0; }
+.band .band__social { display: none; }
+@media (min-width: 1440px) { .band .band__social { display: inline-flex; } }
+@media (min-width: 900px) and (min-height: 600px) {
+  .band { gap: .5rem 1rem; }
+  .band__actions { gap: .375rem; }
+  .band__sep { margin: 0 .125rem; }
+}
 
 .btn {
   min-height: 44px; min-width: 44px; padding: .5rem 1rem;
@@ -563,3 +572,6 @@ dialog::backdrop { background: rgba(17, 27, 46, .55); }
 @media (prefers-reduced-motion: reduce) {
   .acc[open]::details-content { transition: none; }
 }
+
+/* petit écran : les séparateurs de l'en-tête se retrouveraient seuls en début de ligne */
+@media (max-width: 899px) { .band__sep { display: none; } }
